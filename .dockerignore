@@ -1,0 +1,30 @@
+# Secrets and local config (never bake these into the image)
+.env
+.env.*
+!.env.example
+
+# Version control
+.git
+.gitignore
+
+# Docker files themselves
+dockerfile
+Dockerfile
+.dockerignore
+
+# Docs and dev-only files
+README.md
+requests.http
+
+# Editor and OS junk
+.vscode
+.idea
+.DS_Store
+
+# Build output and test artifacts
+*.exe
+*.out
+*.test
+coverage.out
+tmp/
+bin/
