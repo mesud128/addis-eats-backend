@@ -4,8 +4,6 @@ import (
 	"sync"
 
 	"golang.org/x/crypto/bcrypt"
-
-	"github.com/mesud128/addis-eats-backend/internal/order"
 )
 
 // DummyHash is computed once at package initialization.
@@ -35,19 +33,19 @@ func NewMemoryStore() Store {
 		users: map[string]User{
 			"0911223344": {
 				ID:           "u-7f3a",
-				Phone:        order.Phone("0911223344"),
+				Phone:        Phone("0911223344"),
 				Role:         RoleCustomer,
 				PasswordHash: customerHash,
 			},
 			"0922334455": {
 				ID:           "u-8b4c",
-				Phone:        order.Phone("0922334455"),
+				Phone:        Phone("0922334455"),
 				Role:         RoleCourier,
 				PasswordHash: courierHash,
 			},
 			"0933445566": {
 				ID:           "u-9c5d",
-				Phone:        order.Phone("0933445566"),
+				Phone:        Phone("0933445566"),
 				Role:         RoleRestaurant,
 				PasswordHash: restaurantHash,
 			},

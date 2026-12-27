@@ -6,6 +6,7 @@ import (
 
 	"github.com/mesud128/addis-eats-backend/internal/delivery"
 	"github.com/mesud128/addis-eats-backend/internal/menu"
+	"github.com/mesud128/addis-eats-backend/internal/user"
 )
 
 var (
@@ -18,7 +19,7 @@ type Order struct {
 	UserID      string      `json:"user_id"`
 	CourierID   string      `json:"courier_id,omitempty"`
 	Area        string      `json:"area"`
-	Phone       Phone       `json:"phone"`
+	Phone       user.Phone  `json:"phone"`
 	Items       []menu.Dish `json:"items"`
 	TotalSantim int         `json:"total_santim"`
 	Status      Status      `json:"status"`
@@ -30,7 +31,7 @@ func New(userID, area, phone string, items []menu.Dish) Order {
 	return Order{
 		UserID:    userID,
 		Area:      area,
-		Phone:     Phone(phone),
+		Phone:     user.Phone(phone),
 		Items:     items,
 		Status:    StatusPlaced,
 		PlacedAt:  time.Now().UTC(),
